@@ -1,0 +1,6 @@
+secrets/
+.env
+*.txt
+*.pub
+ssh.txt*
+!**/OFL.txt

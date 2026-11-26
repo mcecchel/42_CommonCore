@@ -23,16 +23,15 @@ This `main` branch is reserved for general updates and communication.
 | 🎮 Cub3d         | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/cub3d/cub3d) |
 | ⚙️ CPP Modules   | ✅ Done | `All passed` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/CPP_Modules) |
 | 💬 ft_irc        | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/ft_irc) |
-| 🌀 Inception     | 🔄 In progress | —  | [View branch](https://github.com/mcecchel/42_CommonCore/tree/inception) |
+| 🌀 Inception     | ✅ Done | `110/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/inception) |
 
 ---
 
 ## 🛠️ Currently Working On
+### Transcendence
 
-### Inception
-
-I'm currently working on `Inception` — a system administration project focused on Docker and containerization within the 42 curriculum.  
-The goal is to set up a complete multi-service infrastructure using **Docker Compose**, where each service runs in its own container built from scratch: NGINX with TLS, WordPress + php-fpm, and MariaDB — all deployed inside a virtual machine.
+I'm currently working on `Transcendence` — the final project of the 42 curriculum, focused on full-stack web development and real-time multiplayer applications.
+The goal is to develop a complete web platform featuring a multiplayer Pong game, where users can compete against each other in real time, manage their profiles, track match history, and interact with other players. The project involves building a robust backend and an interactive frontend, integrating WebSockets for real-time communication, user authentication, and database management — all within a Dockerized environment.
 
 More updates coming soon as I progress through the project.  
 Stay tuned for updates and final results!

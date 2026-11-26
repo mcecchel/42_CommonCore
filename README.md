@@ -1,52 +1,77 @@
-# 🚀 42_School Projects
+*This project has been created as part of the 42 curriculum by mbrighi, mcecchel, gifanell.*
 
-Welcome to my **42 School** journey repository!  
-Here you'll find all the projects I've completed since I started my adventure at [42 Network](https://42.fr/).  
-Each project is stored in its own dedicated **branch**.  
-This `main` branch is reserved for general updates and communication.
+# ft_irc
 
----
+## Description
 
-## 📁 Project Overview
+`ft_irc` is a from-scratch implementation of an IRC (Internet Relay Chat) server,
+written in C++98. The goal of the project is to understand how a real-time,
+text-based communication protocol works at the network level, and to build a
+server capable of handling multiple clients concurrently, without ever
+blocking, using a single `poll()` (or equivalent) call for all I/O operations in
+the server.
 
-| Project        | Status | Score | Link |
-|----------------|--------|-------|------|
-| 📖 Libft         | ✅ Done | `122/100` | [View branch](https://github.com/mcecchel/42_School/tree/libft) |
-| 📄 Get Next Line | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/get_next_line) |
-| 🖨️ ft_printf     | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_School/tree/ft_printf) |
-| 🧮 Push Swap     | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/push_swap) |
-| 🎮 So Long       | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/so_long) |
-| 🔗 Pipex         | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_School/tree/pipex) |
-| 💻 Minishell     | ✅ Done | `101/100` | [View branch](https://github.com/mcecchel/minishell) |
-| 🏛 Philosophers  | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/Philosophers) |
-| 🌐 NetPractice   | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/NetPractice) |
-| 🎮 Cub3d         | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/cub3d/cub3d) |
-| ⚙️ CPP Modules | ✅ Done | `All passed` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/CPP_Modules) |
-| 🌀 Inception     | 🔄 In progress | — | [View branch](https://github.com/mcecchel/42_CommonCore/tree/inception) |
+The server does not implement an IRC client, nor server-to-server
+communication. It is meant to be used with an existing IRC client (our
+reference client) connecting over TCP/IP.
 
----
+Implemented features:
+- Non-blocking I/O with a single `poll()` loop handling the listening socket
+  and all connected clients at once.
+- Client registration flow: `PASS`, `NICK`, `USER`.
+- Channel management: `JOIN`, `PART`, `PRIVMSG` (to users and channels),
+  `QUIT`.
+- Channel operator commands: `KICK`, `INVITE`, `TOPIC`, `MODE`.
+- Channel modes: invite-only (`i`), topic restriction (`t`), channel key (`k`),
+  user limit (`l`), and operator privilege (`o`).
+- Input buffering to correctly reconstruct commands sent in several TCP
+  packets (partial/fragmented data).
 
-## 🛠️ Currently Working On
+## Instructions
 
-### Inception
+### Compilation
 
-I'm currently working on `Inception` — a system administration project focused on Docker and containerization within the 42 curriculum.  
-The goal is to set up a complete multi-service infrastructure using **Docker Compose**, where each service runs in its own container built from scratch: NGINX with TLS, WordPress + php-fpm, and MariaDB — all deployed inside a virtual machine.
+```bash
+make
+```
 
-More updates coming soon as I progress through the project.  
-Stay tuned for updates and final results!
+This produces the `ircserv` executable. Available Makefile rules: `all`,
+`clean`, `fclean`, `re`.
 
----
+### Running the server
 
-## 📌 Notes
+```bash
+./ircserv <port> <password>
+```
 
-- 🔀 Each project is in a **separate branch** — just switch to the one you're interested in.
-- 📬 This repository is a **living document** — it will be updated as I complete new projects or refine existing ones.
-- ⭐ Feel free to explore, give feedback, or star the repository if you find it helpful!
+- `port`: the port the server will listen on for incoming IRC connections.
+- `password`: the password IRC clients must provide to connect.
 
----
+### Connecting
 
-## 🧑‍💻 About Me
+Connect with any standard IRC client (our reference client) to
+`127.0.0.1` on the chosen port, and authenticate with the server password
+before setting a nickname and username.
 
-I'm a passionate learner at **42 School**, diving deep into system programming, algorithms, and more.  
-Check out my [LinkedIn profile](https://www.linkedin.com/in/marianna-cecchelli-49634823b/) to get in touch.
+## Bonus
+
+A standalone IRC **bot** (`bot/`) is included as a bonus feature. It connects
+to the server as a regular client and responds to `PRIVMSG` commands prefixed
+with `!` (e.g. `!help`, `!time`, `!about`, `!game`, `!troll`), and can be
+turned on/off per user with `!bot on` / `!bot off`.
+
+## Resources
+
+- [RFC 1459 — Internet Relay Chat Protocol](https://datatracker.ietf.org/doc/html/rfc1459)
+- [RFC 2812 — IRC Client Protocol](https://datatracker.ietf.org/doc/html/rfc2812)
+- `man poll`, `man socket`, `man fcntl`
+- [Beej's Guide to Network Programming](https://beej.us/guide/bgnet/)
+
+**Use of AI**: AI (Claude) was used solely as a learning aid to understand the
+project's theory and architecture — namely how a non-blocking `poll()`-based
+event loop works, how TCP data fragmentation must be handled with input
+buffers, and how the existing codebase (Server/Client/Channel classes and
+command handlers) fits together. It was also used to help design more
+meticulous and thorough test scenarios (e.g. edge cases such as fragmented
+commands, invalid channel modes, permission checks). It was not used to
+generate the project's code.

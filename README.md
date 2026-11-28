@@ -1,49 +1,173 @@
-# 🚀 42_School Projects
+# cub3d
 
-Welcome to my **42 School** journey repository!  
-Here you'll find all the projects I've completed since I started my adventure at [42 Network](https://42.fr/).  
-Each project is stored in its own dedicated **branch**.  
-This `main` branch is reserved for general updates and communication.
+![Language](https://img.shields.io/badge/language-C-blue)
+![Graphics](https://img.shields.io/badge/graphics-MiniLibX-orange)
+![School](https://img.shields.io/badge/school-42-black)
+![Status](https://img.shields.io/badge/status-completed-success)
 
----
+## 📌 Overview
 
-## 📁 Project Overview
+**cub3d** è un progetto del curriculum della scuola 42 che consiste nello sviluppo di un semplice motore grafico 3D utilizzando la tecnica del **raycasting**, ispirato al leggendario gioco *Wolfenstein 3D*.
 
-| Project        | Status | Score | Link |
-|----------------|--------|-------|------|
-| 📖 Libft         | ✅ Done | `122/100` | [View branch](https://github.com/mcecchel/42_School/tree/libft) |
-| 📄 Get Next Line | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/get_next_line) |
-| 🖨️ ft_printf     | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_School/tree/ft_printf) |
-| 🧮 Push Swap     | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/push_swap) |
-| 🎮 So Long       | ✅ Done | `125/100` | [View branch](https://github.com/mcecchel/42_School/tree/so_long) |
-| 🔗 Pipex         | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_School/tree/pipex) |
-| 💻 Minishell     | ✅ Done | `101/100` | [View branch](https://github.com/mcecchel/minishell) |
-| 🏛 Philosophers  | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/Philosophers) |
-| 🌐 NetPractice   | ✅ Done | `100/100` | [View branch](https://github.com/mcecchel/42_CommonCore/tree/NetPractice) |
-| CPP Modules      | 🔄 In progress |             | [View branch](https://github.com/mcecchel/42_CommonCore/tree/CPP_Modules) |
+Il programma renderizza una visuale in prima persona di un labirinto 3D partendo da una rappresentazione 2D della mappa. Il motore calcola la distanza dalle pareti e le proietta sullo schermo per creare l’illusione della profondità.
+
+Questo progetto introduce i principi fondamentali della computer graphics e del funzionamento dei primi game engine 3D.
 
 ---
 
-## 🛠️ Currently Working On
+## 🎯 Obiettivi del progetto
 
-### CPP Module03
-I'm currently working on the `cpp modules` — a series of progressive exercises designed to introduce the fundamentals of modern C++ programming within the 42 curriculum.  
-Each module focuses on a specific concept such as object-oriented design, memory management, inheritance, polymorphism, exceptions, and templates, all aimed at building clean, robust, and maintainable code.
-
-More updates coming soon as I progress through the modules.
-Stay tuned for updates and final results!
-
----
-
-## 📌 Notes
-
-- 🔀 Each project is in a **separate branch** — just switch to the one you're interested in.
-- 📬 This repository is a **living document** — it will be updated as I complete new projects or refine existing ones.
-- ⭐ Feel free to explore, give feedback, or star the repository if you find it helpful!
+* Implementare un motore grafico 3D base in C
+* Comprendere e implementare il raycasting
+* Gestire input da tastiera e movimento del giocatore
+* Effettuare parsing e validazione di file di configurazione
+* Gestire texture, colori e rendering
+* Migliorare la gestione della memoria e l’architettura del codice
 
 ---
 
-## 🧑‍💻 About Me
+## 🕹️ Features
 
-I'm a passionate learner at **42 School**, diving deep into system programming, algorithms, and more.  
-Check out my [GitHub profile](https://github.com/mcecchel) for other projects and contributions!
+* Rendering 3D in prima persona
+* Movimento fluido del giocatore
+* Rotazione della visuale
+* Texture sulle pareti
+* Colori personalizzati per pavimento e soffitto
+* Parsing di file `.cub`
+* Validazione completa della mappa
+* Gestione degli input da tastiera
+* Rendering in tempo reale
+
+---
+
+## 🧠 Come funziona il Raycasting
+
+Il raycasting funziona inviando un raggio per ogni colonna dello schermo dal punto di vista del giocatore.
+
+Per ogni raggio, il programma:
+
+1. Calcola la direzione del raggio
+2. Determina dove colpisce una parete
+3. Calcola la distanza dalla parete
+4. Disegna una linea verticale proporzionale alla distanza
+
+Questo crea l’illusione di uno spazio tridimensionale.
+
+---
+
+## 📂 Struttura del progetto
+
+```
+cub3d/
+├── includes/
+│   └── cub3d.h
+├── src/
+│   ├── main.c
+│   ├── parsing/
+│   ├── rendering/
+│   ├── movement/
+│   └── utils/
+├── textures/
+├── maps/
+│   └── map.cub
+├── Makefile
+└── README.md
+```
+
+---
+
+## ⚙️ Installazione
+
+Clona la repository:
+
+```bash
+git clone https://github.com/username/cub3d.git
+cd cub3d
+```
+
+Compila il progetto:
+
+```bash
+make
+```
+
+---
+
+## ▶️ Utilizzo
+
+Esegui il programma con una mappa:
+
+```bash
+./cub3d maps/map.cub
+```
+
+---
+
+## 🎮 Controlli
+
+| Tasto | Azione             |
+| ----- | ------------------ |
+| W     | Muovi avanti       |
+| S     | Muovi indietro     |
+| A     | Muovi a sinistra   |
+| D     | Muovi a destra     |
+| ←     | Ruota a sinistra   |
+| →     | Ruota a destra     |
+| ESC   | Esci dal programma |
+
+---
+
+Legenda:
+
+* `1` → muro
+* `0` → spazio vuoto
+* `N/S/E/W` → posizione iniziale del giocatore
+
+---
+
+## 🧱 Tecnologie utilizzate
+
+* C
+* MiniLibX
+* Matematica trigonometrica
+* Raycasting
+* Event handling
+* Memory management
+
+---
+
+## 📚 Cosa ho imparato
+
+Questo progetto mi ha permesso di comprendere:
+
+* Come funzionano i motori grafici
+* Le basi del rendering 3D
+* La gestione degli eventi grafici
+* L’ottimizzazione delle performance
+* La progettazione di software strutturato
+
+---
+
+## 🚀 Possibili miglioramenti
+
+* Minimappa
+* Collisioni migliorate
+* Sprite rendering
+* Porte
+* Nemici
+* Mouse control
+* Miglioramenti grafici
+
+---
+
+## 👤 Autore
+
+**mcecchel & terzogode**
+
+Studenti della scuola 42
+
+---
+
+## 📜 Licenza
+
+Questo progetto è stato sviluppato come parte del curriculum della scuola 42 ed è destinato a scopi educativi.
